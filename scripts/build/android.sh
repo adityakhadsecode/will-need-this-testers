@@ -45,7 +45,7 @@ else build_args || exit 1; case "$FW" in
     q dotnet workload install maui-android && q dotnet publish -f "$TF" -c Release -p:AndroidPackageFormat=apk -o "$RUNNER_TEMP/maui" ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"} || fail
     OUT=$(find "$RUNNER_TEMP/maui" -name '*-Signed.apk' | head -1) ;;
   kmp|native)
-    D=.; [ -x ./gradlew ] || D=android
+    D=.; [ -f ./gradlew ] || D=android
     (cd "$D" && chmod +x gradlew && q ./gradlew assembleDebug --build-cache ${BUILD_ARGV[@]+"${BUILD_ARGV[@]}"}) || fail; OUT=$(apk "$D" debug) ;;
   *) echo "::error::Unknown framework $FW"; exit 1 ;;
 esac; fi
