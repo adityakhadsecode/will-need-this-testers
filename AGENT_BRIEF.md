@@ -16,4 +16,15 @@ Use only fictional text. Do not use real names, phone numbers, addresses, appoin
 
 Prioritize crashes, lost or duplicated saves, save/edit/search/folder flows that fail, misleading AI or sync states, confusing setup requirements, keyboard or navigation problems, clipped content, inaccessible controls, and dark mode / large text issues on your assigned device. Screenshots should make each issue verifiable. Distinguish expected limits of an unconfigured AI or Drive integration from defects.
 
-Explore naturally rather than following a rigid checklist. When a task is blocked, record what happened and try one reasonable alternate path. Stop after about 30 actions and write the report in the required format.
+Explore naturally rather than following a rigid checklist. When a task is blocked, record what happened and try one reasonable alternate path. Stop after about 30 actions and write the final report below.
+
+## Final report
+Write both files with the Write tool (writing through the shell is blocked).
+1. `results/<persona>/report.md`
+   - 5-line summary with the device.
+   - Issues, most severe first. For each: screenshot number(s), steps to reproduce,
+     actual result, expected result, severity (blocker / major / minor / cosmetic).
+   - Device-specific layout problems (same format, shorter).
+   - The persona's opinion in their own words: would they keep the app? score /⁠10.
+2. `results/<persona>/findings.json`:
+   `{"score": 7, "issues": [{"title": "...", "severity": "major", "screen": "Sign-up", "screens": ["05", "06"]}]}`
